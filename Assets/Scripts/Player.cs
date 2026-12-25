@@ -1,16 +1,31 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public Camera playerCamera;
+    public float shootDistance = 100f;
 
-    // Update is called once per frame
     void Update()
     {
-        
+        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            Shoot();
+        }
+    }
+
+    void Shoot()
+    {
+        Ray ray = playerCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
+        RaycastHit hit;
+
+        if (Physics.Raycast(ray, out hit, shootDistance))
+        {
+            Target target = hit.collider.GetComponent<Target>();
+            if (target != null)
+            {
+                target.Hit();
+            }
+        }
     }
 }

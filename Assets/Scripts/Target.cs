@@ -2,15 +2,13 @@ using UnityEngine;
 
 public class Target : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private bool isHit = false;
 
-    // Update is called once per frame
-    void Update()
+    public void Hit()
     {
-        
+        if (isHit) return;
+        isHit = true;
+        GameManager.Instance.AddScore();
+        Destroy(gameObject);
     }
 }

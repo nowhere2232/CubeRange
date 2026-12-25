@@ -1,16 +1,37 @@
 using UnityEngine;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public static GameManager Instance;
+    public TMP_Text scoreText;
+    public TMP_Text doneText;
+    public int totalTargets = 8;
+    private int hitCount = 0;
+
+    void Awake()
     {
-        
+        Instance = this;
     }
 
-    // Update is called once per frame
-    void Update()
+    void Start()
     {
-        
+        doneText.gameObject.SetActive(false);
+        UpdateScoreText();
+    }
+
+    public void AddScore()
+    {
+        hitCount++;
+        UpdateScoreText();
+        if (hitCount >= totalTargets)
+        {
+            doneText.gameObject.SetActive(true);
+        }
+    }
+
+    void UpdateScoreText()
+    {
+        scoreText.text = "Сбито: " + hitCount + "/" + totalTargets;
     }
 }
